@@ -288,9 +288,9 @@ label.f{display:block;font-size:13px;color:var(--mut);margin:10px 0 4px}
 .atab th{text-align:left;font-size:11px;text-transform:uppercase;letter-spacing:.5px;color:var(--mut);background:var(--card2);padding:8px;position:sticky;top:0}
 .atab td{padding:6px 8px;border-top:1px solid var(--line);vertical-align:middle;white-space:nowrap}
 .atab tr[data-item]{cursor:pointer}
-.atab td.nm{display:flex;align-items:center;gap:8px;min-width:130px}
+.atab td.nm{display:flex;align-items:center;gap:8px;min-width:120px}
 .atab td.nm span{display:flex;flex-direction:column;min-width:0}
-.atab td.nm b{overflow:hidden;text-overflow:ellipsis;max-width:120px}
+.atab td.nm b{overflow:hidden;text-overflow:ellipsis;max-width:110px}
 .atab td.nm small{color:var(--mut);font-size:11px}
 .atab td.free{color:var(--mut)}
 .atab td.onlot{color:#fff;background:#3a1215;font-weight:800}
@@ -360,8 +360,8 @@ h2:before{content:"";width:4px;height:14px;border-radius:2px;background:var(--re
 /* tabella dell'asta */
 .atab tbody tr:nth-child(even){background:rgba(255,255,255,.02)}
 .atab tbody tr[data-item]:hover{background:rgba(255,255,255,.05)}
-.atab td.free:after{content:"Libero";display:inline-block;font-size:10px;font-weight:700;letter-spacing:.5px;text-transform:uppercase;color:#8a8a9c;background:#26263080;border:1px solid var(--line);border-radius:6px;padding:2px 6px}
-.atab td.free{font-size:0}
+.atab td .freepill{display:inline-block;font-size:10px;font-weight:700;letter-spacing:.5px;text-transform:uppercase;color:#8a8a9c;background:#26263080;border:1px solid var(--line);border-radius:6px;padding:2px 6px}
+.atab td.free{font-size:12px}
 .atab td.onlot{animation:pulse 1.4s ease-in-out infinite}
 @keyframes pulse{50%{background:#5a1418}}
 .atab thead th{border-top:1px solid var(--line)}
@@ -382,6 +382,39 @@ h2:before{content:"";width:4px;height:14px;border-radius:2px;background:var(--re
 .chip.mx{color:#7dd3fc;background:#0e2633}
 .chip.df{color:#c4b5fd;background:#221a3a}
 .chip.df.same{color:#86efac;background:#10291b}
+.tutlink{display:block;width:100%;background:none;border:1px dashed var(--line);color:var(--txt);border-radius:14px;padding:12px;font-weight:700;cursor:pointer;margin:4px 0 6px}
+.tutlink:hover{border-color:var(--red)}
+.tutlink.sm{width:auto;padding:8px 12px;font-size:13px;margin:0 0 10px auto}
+.tdots{display:flex;gap:6px;justify-content:center;flex-wrap:wrap;margin:4px 0 14px}
+.tdot{width:38px;height:38px;border-radius:12px;border:1px solid var(--line);background:var(--card);cursor:pointer;font-size:17px;opacity:.55}
+.tdot.done{opacity:.85}.tdot.on{opacity:1;border-color:var(--red);box-shadow:0 0 0 3px rgba(225,6,0,.25)}
+.tcard{padding:18px}
+.tstep{font-size:11px;font-weight:800;letter-spacing:1.2px;text-transform:uppercase;color:var(--red2);margin-bottom:6px}
+.tt{font-size:20px!important;margin:0 0 12px!important}
+.tic{font-size:26px}
+.tbody{line-height:1.55;font-size:15px;color:#dcdce4}
+.tbody p{margin:0 0 10px}.tbody ul,.tbody ol{margin:0 0 10px;padding-left:20px}.tbody li{margin:4px 0}
+.tbody b{color:#fff}
+.tbox{background:var(--card2);border-left:4px solid var(--red);border-radius:10px;padding:10px 12px;margin:10px 0;font-size:14px}
+.tbox.warn{border-left-color:var(--amber)}
+.tbox ul,.tbox ol{margin:6px 0 0}
+.tcheck{display:grid;gap:8px}
+.tcheck label{display:flex;gap:10px;align-items:flex-start;background:var(--card2);border-radius:10px;padding:10px 12px;cursor:pointer}
+.tcheck input{width:20px;height:20px;accent-color:var(--red);flex:0 0 auto;margin-top:1px}
+.tnav{display:grid;grid-template-columns:1fr 1.4fr;gap:10px;margin-top:4px}
+.atab .mylim small{font-size:9px;font-weight:700;opacity:.75;text-transform:uppercase;letter-spacing:.4px}
+.atab .mylim{display:inline-block;font-size:11px;font-weight:800;color:#7dd3fc}
+.atab .mylim.j{color:#e9c46a}
+.lim.left{background:#0e2633;color:#bae6fd}
+.pslots .sinfo{display:flex;flex-direction:column;align-items:flex-end;line-height:1.15;flex:0 0 auto}
+.pslots .sinfo .sp{font-size:13px;white-space:nowrap}
+.pslots .sinfo small{font-size:10.5px;color:var(--mut);white-space:nowrap}
+.pslots .sinfo .malus{font-size:10.5px}
+.sl-j{color:#e9c46a;font-weight:700}
+.pslots{grid-template-columns:minmax(0,1fr)}
+.pslots div i{width:68px!important}
+.ptot{display:flex;justify-content:space-between;gap:8px;font-size:12px;color:var(--mut);background:var(--card2);border-radius:9px;padding:5px 9px;margin-top:6px}
+.ptot b{color:var(--txt)}.ptot .malus b{color:var(--red2)}
 </style>
 </head>
 <body>
@@ -395,6 +428,7 @@ h2:before{content:"";width:4px;height:14px;border-radius:2px;background:var(--re
     <button data-go="prep">📝 Prepara asta</button>
     <button data-go="dati">💾 Dati</button>
     <button data-go="settings">⚙️ Impostazioni</button>
+    <button data-go="tut">❓ Tutorial</button>
   </nav>
 </header>
 
@@ -403,6 +437,7 @@ h2:before{content:"";width:4px;height:14px;border-radius:2px;background:var(--re
   <section class="view active" id="v-home">
     <button class="big-btn primary hb" data-go="lobby"><span class="hi">🏁</span><span>Inizia asta<small>Crea o entra in un'asta condivisa con gli altri giocatori</small></span><span class="go">›</span></button>
     <button class="big-btn secondary hb" data-go="prep"><span class="hi">📝</span><span>Prepara la tua asta<small>Squadre, crediti e Jolly</small></span><span class="go">›</span></button>
+    <button class="tutlink" data-go="tut">❓ Come funziona la preparazione all'asta</button>
     <h2>La tua prima squadra <small class="h2hint">tocca per modificarla</small></h2>
     <div class="team" id="homeTeam"></div>
   </section>
@@ -425,6 +460,7 @@ h2:before{content:"";width:4px;height:14px;border-radius:2px;background:var(--re
     <div class="psum" id="prepSum"></div>
     <div class="list" id="prepList"></div>
     <div class="total" id="prepTotal"></div>
+    <button class="tutlink sm" id="sqHelp" data-go="tut">❓ Come funziona</button>
     <div id="sqBox"></div>
     <button class="big-btn secondary" id="btnCrediti">📊 Vedi tabella crediti<small>Assegna i crediti a piloti e scuderie per ogni ruolo</small></button>
   </section>
@@ -485,6 +521,8 @@ h2:before{content:"";width:4px;height:14px;border-radius:2px;background:var(--re
   </section>
 
   <!-- IMPOSTAZIONI (GitHub, backup) -->
+  <section class="view" id="v-tut"></section>
+
   <section class="view" id="v-settings">
     <div class="card">
       <h3>Scarica dati.json da GitHub</h3>
@@ -685,7 +723,7 @@ function resizeImage(file,max){
 
 /* ================= NAVIGAZIONE ================= */
 let view="home";
-const PAGE_NAMES={home:"Home",lobby:"Inizia asta",live:"Asta in corso",asta:"Asta senza condividere",res:"Risultati",prep:"Prepara asta",dati:"Dati",settings:"Impostazioni"};
+const PAGE_NAMES={tut:"Tutorial · Preparazione asta",home:"Home",lobby:"Inizia asta",live:"Asta in corso",asta:"Asta senza condividere",res:"Risultati",prep:"Prepara asta",dati:"Dati",settings:"Impostazioni"};
 function go(v){
   if(v==="lobby"&&NET.role) v="live";
   if(v==="prep") prepCat="sq";
@@ -715,6 +753,7 @@ function render(){
   if(view==="lobby") renderLobby();
   if(view==="live") renderLive();
   if(view==="res") renderResults();
+  if(view==="tut") renderTut();
   if(view==="dati") renderSettings();
   if(view==="settings") renderDati();
 }
@@ -757,6 +796,7 @@ function renderPrep(){
   $("#prepList").style.display=isSq?"none":"";
   $("#prepTotal").style.display="none";
   $("#sqBox").style.display=isSq?"":"none";
+  $("#sqHelp").style.display=isSq?"":"none";
   $("#btnCrediti").style.display=isSq?"":"none";
   $("#prepTabs").style.display=isSq?"none":"";
   $("#prepBack").style.display=isSq?"none":"";
@@ -1278,6 +1318,96 @@ $("#btnResetAll").onclick=async()=>{
   if(await ask("Ripristinare tutto? Perderai crediti, scelte e asta.","Ripristina")){ S=defaultState(); save(); renderSettings(); toast("Ripristinato"); }
 };
 
+/* ================= TUTORIAL ================= */
+const TUT=[
+ {ic:"🏁",t:"Come funziona la preparazione",b:`
+  <p>Prima dell'asta prepari <b>5 squadre</b>. Ognuna ha <b>3 piloti</b> (1°, 2° e 3° pilota) e <b>2 scuderie</b> (Principale e Cliente).</p>
+  <p>Con le squadre dici all'app cosa vuoi davvero e in che ordine. L'app trasforma queste scelte nei <b>crediti</b> che sei disposto a spendere per ogni pilota e scuderia.</p>
+  <div class="tbox"><b>In breve</b><ol><li>Crei le 5 squadre in ordine di preferenza</li><li>Ritocchi la tabella crediti se vuoi</li><li>Il giorno dell'asta entri con il codice</li><li>Prima, controlli i dati e come l'app calcola i crediti</li></ol></div>`},
+ {ic:"💾",t:"Controlla i dati",go:["dati","Apri Dati"],b:`
+  <p>In <b>Dati</b> trovi l'elenco di piloti e scuderie. Il banditore li può scaricare tutti insieme da <b>Impostazioni → Scarica dati.json</b>.</p>
+  <ul><li><b>Crediti min.</b>: il prezzo minimo di ogni pilota e scuderia.</li>
+  <li><b>Foto</b>: tocca il tondo, oppure usa <b>📷 Carica foto dei piloti</b> per caricarle tutte insieme.</li>
+  <li><b>Crediti massimi per pagina</b>: quanto puoi spendere in tutto per ogni ruolo (di base 1100 · 800 · 600 · 500).</li></ul>
+  <div class="tbox warn">Tutti i giocatori devono avere gli <b>stessi nomi</b> di piloti e scuderie, altrimenti l'app non riconosce le scelte durante l'asta.</div>`},
+ {ic:"🧩",t:"Crea le squadre",go:["prep","Apri Prepara asta"],b:`
+  <p>In <b>Prepara asta</b> tocca una carta per scegliere il pilota o la scuderia. Con 🗑 lo togli, con <b>🗑 Svuota</b> svuoti tutta la squadra.</p>
+  <div class="tbox"><b>Regole</b><ul>
+   <li>Nella stessa squadra un pilota (o una scuderia) non può esserci due volte.</li>
+   <li>Tra squadre diverse lo stesso pilota non può stare due volte <b>nello stesso ruolo</b>. 1° e 2° pilota contano come lo stesso ruolo.</li>
+   <li>Lo stesso pilota può invece essere 1° pilota in una squadra e 3° pilota in un'altra.</li>
+   <li>Per le scuderie vale lo stesso: Principale e Cliente sono ruoli diversi.</li></ul></div>
+  <p>Le scelte non permesse compaiono grigie, con il motivo scritto sotto.</p>`},
+ {ic:"⭐",t:"L'ordine conta",b:`
+  <p>Le squadre vanno messe <b>dalla più importante alla meno importante</b>. Usa <b>▲ ▼</b> per spostarle e <b>⭐ Prima</b> per portarne una in cima.</p>
+  <ul><li><b>Prima squadra</b>: quella che vuoi davvero. È quella che vedi in Home e i suoi piloti e scuderie diventano i tuoi <b>Jolly</b>: per loro all'asta non hai un limite massimo e non prendi malus.</li>
+  <li><b>Squadre 2, 3, 4 e 5</b>: le alternative, in ordine di preferenza. Più una squadra è in alto, più crediti ricevono i suoi piloti e scuderie.</li>
+  <li>Nella stessa squadra il <b>1° pilota</b> vale più del <b>2°</b>.</li></ul>
+  <div class="tbox"><b>🔁 Rinnovi</b><br>Se vuoi rinnovare un pilota o una scuderia che avevi l'anno scorso, lo paghi <b>½ in più</b> di quanto l'avevi pagato.<br>
+  <i>Esempio: pagato 40 Cr. → rinnovo a 60 Cr.</i>
+  <ul><li>Mettilo nella <b>prima squadra</b>.</li>
+  <li>Nella tabella crediti assegnagli come <b>limite</b> i Cr. che spendi per rinnovarlo (nell'esempio 60). Se ha il Jolly, toglilo con <b>J</b> e scrivi il prezzo del rinnovo.</li>
+  <li>Fallo dopo aver completato le squadre: se poi cambi una squadra, i crediti vengono ricalcolati e devi rimetterlo.</li></ul></div>`},
+ {ic:"✨",t:"Il calcolo automatico",b:`
+  <p>Appena completi <b>tutte e 5 le squadre</b>, l'app calcola da sola i crediti di tutte le pagine, e li ricalcola a ogni modifica. Per ogni pagina:</p>
+  <ol><li>Chi ha il <b>Jolly</b> vale 0.</li>
+  <li>Tutti gli altri partono dal loro <b>minimo</b>.</li>
+  <li>I crediti che avanzano sono il <b>100%</b>.</li>
+  <li>Ogni pilota riceve il <b>2%</b>, ogni scuderia il <b>4%</b>, anche chi non è in nessuna squadra.</li>
+  <li>Il resto va a chi è nelle squadre 2–5, in ordine di importanza.</li></ol>
+  <div class="tbox"><b>Esempio</b> · pagina 1° e 2° Pilota, 400 crediti avanzati<br>2 Jolly → 0 · 20 piloti × 2% = 40% (8 Cr. a testa)<br>il 60% che resta → dal primo in classifica (+13,8%) all'ultimo (+1,6%)</div>`},
+ {ic:"📊",t:"La tabella crediti",go:["prep","Apri Prepara asta"],b:`
+  <p>In fondo a Prepara asta tocca <b>📊 Vedi tabella crediti</b>. Ci sono 4 pagine: <b>1° e 2° Pilota</b>, <b>Scuderia Princ.</b>, <b>3° Pilota</b> e <b>Scuderia cliente</b>.</p>
+  <ul><li>In alto vedi <b>Totale</b>, <b>Massimo</b> e quanti crediti <b>Rimangono</b>.</li>
+  <li>Non puoi scendere sotto il <b>minimo</b>. Per 3° Pilota e Scuderia cliente il minimo è <b>dimezzato</b>.</li>
+  <li>Non puoi superare il <b>massimo</b> della pagina.</li>
+  <li>Sotto ogni nome trovi <b>min</b>, <b>max</b> e <b>default</b>. Il default diventa verde quando il valore è già quello calcolato.</li>
+  <li><b>J</b> = Jolly: 2 nella prima pagina, 1 nelle altre. Il Jolly vale 0 nel totale e quando lo togli torna il valore di prima.</li>
+  <li>Per chi ha il Jolly <b>non c'è un limite massimo</b>: all'asta puoi offrire quanto vuoi senza prendere malus.</li>
+  <li><b>✨ Default</b> rimette i valori calcolati, <b>↺ Resetta al minimo</b> riporta tutto al minimo. Agiscono solo sulla pagina aperta.</li></ul>`},
+ {ic:"🔨",t:"Il giorno dell'asta",go:["lobby","Apri Inizia asta"],b:`
+  <p>In <b>Inizia asta</b> scrivi il tuo nome ed entra con il codice (o inquadra il QR del banditore). Quando il banditore tocca <b>🏁 Inizia asta</b>:</p>
+  <ul><li>Se un pilota o una scuderia della tua <b>prima squadra</b> l'hai scelto <b>solo tu</b> in quel ruolo, ti viene assegnato subito al valore della tua tabella crediti. Se è un Jolly, al <b>prezzo minimo</b>.</li>
+  <li>Quelli scelti da più giocatori vanno all'asta e partono da <b>1 Cr.</b></li>
+  <li>Se sei l'<b>ultimo</b> che deve ancora prendere un ruolo, lo prendi subito al prezzo minimo.</li>
+  <li>Puoi offrire più del valore della tua tabella, ma paghi un <b>malus in crediti</b>: per ogni credito oltre il limite ne spendi uno in più (limite 50, aggiudicato a 60 → spendi 70). Per i tuoi <b>Jolly</b> invece non c'è limite e non prendi malus.</li>
+  <li>Ogni rilancio fa ripartire il timer. Sopra 100 Cr. il timer si dimezza, sopra 200 Cr. si dimezza ancora.</li></ul>`},
+ {ic:"✅",t:"Prima di iniziare, controlla",b:`
+  <div class="tcheck">
+   <label><input type="checkbox"> I nomi di piloti e scuderie sono uguali a quelli degli altri giocatori</label>
+   <label><input type="checkbox"> I crediti minimi sono quelli giusti</label>
+   <label><input type="checkbox"> Le 5 squadre sono complete e senza errori</label>
+   <label><input type="checkbox"> La prima squadra è quella che voglio davvero</label>
+   <label><input type="checkbox"> Ho guardato la tabella crediti e i Jolly</label>
+   <label><input type="checkbox"> Ho fatto un backup con Esporta .json</label>
+  </div>
+  <p style="margin-top:14px">Sei pronto! 🏎️</p>`}
+];
+// ordine dei passi: "Controlla i dati" e "Il calcolo automatico" sono i penultimi, prima della checklist
+(()=>{ const pick=t=>TUT.splice(TUT.findIndex(x=>x.t===t),1)[0]; const d=pick("Controlla i dati"), c=pick("Il calcolo automatico"); TUT.splice(TUT.length-1,0,d,c); })();
+let tutStep=0;
+function renderTut(){
+  const st=TUT[tutStep], last=tutStep===TUT.length-1;
+  $("#v-tut").innerHTML=`
+    <div class="tdots">${TUT.map((x,i)=>`<button class="tdot ${i===tutStep?"on":""} ${i<tutStep?"done":""}" data-tstep="${i}" title="${esc(x.t)}">${x.ic}</button>`).join("")}</div>
+    <div class="card tcard">
+      <div class="tstep">Passo ${tutStep+1} di ${TUT.length}</div>
+      <h3 class="tt"><span class="tic">${st.ic}</span>${st.t}</h3>
+      <div class="tbody">${st.b}</div>
+      ${st.go?`<button class="btn full" data-go="${st.go[0]}" style="margin-top:12px">${st.go[1]} ›</button>`:""}
+    </div>
+    <div class="tnav">
+      <button class="btn" data-tnav="-1" ${tutStep===0?"disabled":""}>‹ Indietro</button>
+      ${last?`<button class="btn red" data-go="prep">Inizia a preparare ›</button>`:`<button class="btn red" data-tnav="1">Avanti ›</button>`}
+    </div>`;
+  $("#v-tut").querySelectorAll("[data-go]").forEach(b=>b.onclick=()=>go(b.dataset.go));
+}
+$("#v-tut").addEventListener("click",e=>{
+  const s=e.target.closest("[data-tstep]"), n=e.target.closest("[data-tnav]");
+  if(s){ tutStep=Number(s.dataset.tstep); renderTut(); window.scrollTo(0,0); }
+  if(n&&!n.disabled){ tutStep=Math.max(0,Math.min(TUT.length-1,tutStep+Number(n.dataset.tnav))); renderTut(); window.scrollTo(0,0); }
+});
+
 /* ================= ASTA CONDIVISA =================
    Più telefoni collegati con un codice, senza account.
    I telefoni si collegano direttamente tra loro (WebRTC, libreria PeerJS); il server gratuito di PeerJS serve solo a farli trovare.
@@ -1305,7 +1435,8 @@ const aGrid=()=>(A&&A.grid)||GRID||{piloti:[],scuderie:[]};
 const aItem=id=>aGrid().piloti.find(p=>p.id===id)||aGrid().scuderie.find(t=>t.id===id);
 const aIsP=id=>aGrid().piloti.some(p=>p.id===id);
 const aSales=pid=>Object.entries(A.sales).filter(([,x])=>x.pid===pid);
-const aSpent=pid=>aSales(pid).reduce((t,[,x])=>t+x.prezzo,0);
+// speso = prezzi pagati + malus (il malus si paga in crediti)
+const aSpent=pid=>aSales(pid).reduce((t,[,x])=>t+x.prezzo+(Number(x.malus)||0),0);
 const aFree=(pid,isP)=>{const used=aSales(pid).map(([,x])=>x.slot);return (isP?PSL:SSL).filter(k=>!used.includes(k));};
 /* ruoli d'asta: lo stesso pilota può essere comprato una volta come 1°/2° pilota e una volta come 3° pilota
    (da giocatori diversi); lo stesso per le scuderie (Principale / Cliente). */
@@ -1328,13 +1459,20 @@ let lastTeamSent="";
 function myFirstTeam(){ const q=(S.squads||[])[0]||{}, o={}; SLOTS.forEach(x=>{ const it=q[x.k]&&byId(q[x.k]); const cat=SQ_CAT[x.k];
   o[x.k]=it?{nome:it.nome,cr:credits(cat,it.id),jolly:isJ(cat,it.id)}:""; }); return o; }
 const tName=v=>!v?"":typeof v==="string"?v:v.nome;
-/* ---- malus: chi compra oltre il valore della SUA tabella crediti prende 1 punto di malus per ogni credito in più ---- */
+/* ---- malus: chi compra oltre il valore della SUA tabella crediti paga 1 credito in più per ogni credito oltre il limite ---- */
 const ROLE_CAT={A:"p12",p3:"p3",sp:"sp",sc:"sc"};
-// la mia tabella crediti, per ruolo e per nome (il Jolly vale il prezzo minimo)
-function myTables(){ const out={}; Object.entries(ROLE_CAT).forEach(([r,cat])=>{ const o={}; (CATS[cat].type==="p"?S.piloti:S.scuderie).forEach(x=>{ o[norm(x.nome)]=isJ(cat,x.id)?minFor(cat,x.id):credits(cat,x.id); }); out[r]=o; }); return out; }
+// la mia tabella crediti, per ruolo e per nome (Jolly = null: nessun limite, quindi nessun malus)
+function myTables(){ const out={}; Object.entries(ROLE_CAT).forEach(([r,cat])=>{ const o={}; (CATS[cat].type==="p"?S.piloti:S.scuderie).forEach(x=>{ o[norm(x.nome)]=isJ(cat,x.id)?null:credits(cat,x.id); }); out[r]=o; }); return out; }
 let lastTablesSent="";
 let HOST_TABLES=lsGet("fes_net_tables",{})||{};   // tabelle dei giocatori (le tiene solo il banditore, non vengono mostrate agli altri)
 function aRef(pid,role,it){ if(!it) return null; const t=pid===NET.pid?myTables():HOST_TABLES[pid]; if(!t||!t[role]) return null; const v=t[role][norm(it.nome)]; return v==null?null:Number(v); }
+// il mio limite (dalla mia tabella crediti) per un elemento in un ruolo: numero, "J" se è un mio Jolly, null se non lo trovo
+function myLimit(role,it){ if(!it) return null; const lo=S.piloti.concat(S.scuderie).find(x=>norm(x.nome)===norm(it.nome)); if(!lo) return null; const cat=ROLE_CAT[role]; return isJ(cat,lo.id)?"J":credits(cat,lo.id); }
+// limite del giocatore al momento dell'acquisto: numero, "J" se era un suo Jolly, undefined se non si conosce
+function aLimOf(pid,role,it){ if(!it) return undefined; const t=pid===NET.pid?myTables():HOST_TABLES[pid]; if(!t||!t[role]) return undefined; const v=t[role][norm(it.nome)]; return v===null?"J":v===undefined?undefined:Number(v); }
+// dettaglio di un acquisto nella scheda giocatori: prezzo, limite e malus
+function saleInfo(m){ const lim=m.lim==="J"?`<span class="sl-j">🃏 Jolly</span>`:m.lim!=null?`limite ${fmt(m.lim)}`:"limite —";
+  return `<span class="sinfo"><b class="sp">${fmt(m.prezzo)} Cr.</b>${m.malus?`<small class="malus">malus ${fmt(m.malus)} Cr.</small>`:""}<small>${lim}</small></span>`; }
 function aMalus(pid,role,it,price){ const r=aRef(pid,role,it); return r==null?0:Math.max(0,Math.round((price-r)*2)/2); }
 const aMalusTot=pid=>aSales(pid).reduce((t,[,x])=>t+(Number(x.malus)||0),0);
 function aFindByName(name,isP){ const n=norm(name); return (isP?aGrid().piloti:aGrid().scuderie).find(x=>norm(x.nome)===n); }
@@ -1357,7 +1495,7 @@ function aStart(){
     // prezzo: il valore della sua tabella crediti; se è un Jolly, il prezzo minimo del ruolo
     const price=jolly||!cr?Math.max(1,aRoleMin(it,role)):Math.max(1,Math.round(cr*2)/2);
     if(aMax(pid)<price) return;
-    A.sales[k]={id,role,pid,prezzo:price,slot:sl,auto:true,malus:aMalus(pid,role,it,price)}; n++;
+    A.sales[k]={id,role,pid,prezzo:price,slot:sl,auto:true,malus:aMalus(pid,role,it,price),lim:aLimOf(pid,role,it)}; n++;
     aLog(`✅ ${it.nome} a ${pName(pid)} per ${fmt(price)}${jolly?" (Jolly: prezzo minimo)":""} · solo lui l'ha scelto come ${ROLES[role].label}`);
   });
   aLog(`🏁 L'asta è iniziata${n?` · ${n} assegnat${n===1?"o":"i"} subito al minimo`:""}`);
@@ -1390,7 +1528,7 @@ function hostAct(pid,d){
       const price=Math.max(1,aRoleMin(it,role));
       if(aMax(pid)<price) return `Non hai abbastanza crediti: servono ${fmt(price)}`;
       const slot=aRoleFree(pid,role)[0];
-      A.sales[saleKey(role,d.id)]={id:d.id,role,pid,prezzo:price,slot,malus:aMalus(pid,role,it,price)};
+      A.sales[saleKey(role,d.id)]={id:d.id,role,pid,prezzo:price,slot,malus:aMalus(pid,role,it,price),lim:aLimOf(pid,role,it)};
       A.last={id:d.id,pid,prezzo:price,at:now()};
       aLog(`🔨 ${it.nome} a ${p.name} per ${fmt(price)} (ultimo per ${ROLES[role].label}: prezzo minimo)`);
     } else {
@@ -1406,7 +1544,8 @@ function hostAct(pid,d){
     const role=L.role||(aIsP(L.id)?"A":"sp");
     if(!aRoleFree(pid,role).length) return `Hai già preso il tuo ${ROLES[role].label}`;
     if(aHas(pid,L.id)) return `${aItem(L.id).nome} è già nella tua squadra`;
-    if(amt>aMax(pid)) return "Puoi offrire al massimo "+aMax(pid);
+    const cost=amt+aMalus(pid,role,aItem(L.id),amt);
+    if(cost>aMax(pid)) return cost>amt?`Con il malus spenderesti ${fmt(cost)} Cr.: puoi spendere al massimo ${fmt(aMax(pid))}`:"Puoi offrire al massimo "+fmt(aMax(pid));
     L.bid=amt; L.leader=pid; if(A.timer) L.endsAt=now()+lotSecs(amt)*1000;   // ogni rilancio fa ripartire il timer
     aLog(`${p.name} offre ${amt}`);
   } else if(isHost&&d.a==="assign"){ aAssign(); }
@@ -1422,7 +1561,7 @@ function aAssign(){
   if(L.leader&&L.bid>0){
     const role=L.role||(aIsP(L.id)?"A":"sp");
     const slot=aRoleFree(L.leader,role)[0];
-    if(slot){ const ml=aMalus(L.leader,role,it,L.bid); A.sales[saleKey(role,L.id)]={id:L.id,role,pid:L.leader,prezzo:L.bid,slot,malus:ml}; A.last={id:L.id,pid:L.leader,prezzo:L.bid,at:now()}; aLog(`🔨 ${it.nome} a ${pName(L.leader)} per ${L.bid}${ml?` · malus ${fmt(ml)} punt${ml===1?"o":"i"}`:""}`); }
+    if(slot){ const ml=aMalus(L.leader,role,it,L.bid); A.sales[saleKey(role,L.id)]={id:L.id,role,pid:L.leader,prezzo:L.bid,slot,malus:ml,lim:aLimOf(L.leader,role,it)}; A.last={id:L.id,pid:L.leader,prezzo:L.bid,at:now()}; aLog(`🔨 ${it.nome} a ${pName(L.leader)} per ${L.bid}${ml?` + malus ${fmt(ml)} Cr. (spende ${fmt(L.bid+ml)})`:""}`); }
   } else aLog(`${it.nome}: nessuna offerta`);
   A.lot=null;
 }
@@ -1613,9 +1752,9 @@ function renderResults(){
   const sales=pid=>Object.entries(R.sales||{}).filter(([,x])=>x.pid===pid);
   const unsold=[...g.piloti,...g.scuderie].filter(x=>!Object.entries(R.sales||{}).some(([k,v])=>(v.id||k)===x.id));
   el.innerHTML=`<div class="lot idle" style="color:var(--txt)"><b style="font-size:20px">🏁 Asta ${esc(R.code)} conclusa</b><br><span style="color:var(--mut)">${Object.keys(R.players||{}).length} giocatori · ${Object.keys(R.sales||{}).length} acquisti</span></div>
-    ${(R.order||[]).map(pid=>{ const p=(R.players||{})[pid]; if(!p) return ""; const sl=Object.fromEntries(sales(pid).map(([k,x])=>[x.slot,{...x,id:x.id||k}])); const sp=sales(pid).reduce((t,[,x])=>t+x.prezzo,0); const mt=sales(pid).reduce((t,[,x])=>t+(Number(x.malus)||0),0);
-      return `<div class="pcard ${pid===NET.pid?"me":""}"><h4><span>${esc(p.name)}${pid===NET.pid?" (tu)":""}</span><small>spesi ${fmt(sp)} · avanzati ${fmt(R.budget-sp)}${mt?` · <span class="malus">malus ${fmt(mt)} punti</span>`:""}</small></h4>
-      <div class="pslots">${SLOTS.map(x=>{const m=sl[x.k];const o=m&&item(m.id);return `<div><i>${x.label}</i>${o?av(o,24)+`<b>${esc(o.nome)}</b>${m.malus?`<span class="malus">−${fmt(m.malus)} pt</span> `:""}${fmt(m.prezzo)}`:`<b style="color:var(--mut)">—</b>`}</div>`;}).join("")}</div></div>`; }).join("")}
+    ${(R.order||[]).map(pid=>{ const p=(R.players||{})[pid]; if(!p) return ""; const sl=Object.fromEntries(sales(pid).map(([k,x])=>[x.slot,{...x,id:x.id||k}])); const sp=sales(pid).reduce((t,[,x])=>t+x.prezzo+(Number(x.malus)||0),0); const mt=sales(pid).reduce((t,[,x])=>t+(Number(x.malus)||0),0);
+      return `<div class="pcard ${pid===NET.pid?"me":""}"><h4><span>${esc(p.name)}${pid===NET.pid?" (tu)":""}</span><small>spesi ${fmt(sp)} · avanzati ${fmt(R.budget-sp)}</small></h4><div class="ptot"><span>Speso <b>${fmt(sp)} Cr.</b></span><span class="${mt?"malus":""}">Malus totale <b>${fmt(mt)} Cr.</b></span></div><small style="display:none"></small></h4>
+      <div class="pslots">${SLOTS.map(x=>{const m=sl[x.k];const o=m&&item(m.id);return `<div><i>${x.label}</i>${o?av(o,24)+`<b>${esc(o.nome)}</b>${saleInfo(m)}`:`<b style="color:var(--mut)">—</b>`}</div>`;}).join("")}</div></div>`; }).join("")}
     ${unsold.length?`<h2>Rimasti liberi</h2><div class="card log">${unsold.map(x=>esc(x.nome)).join(" · ")}</div>`:""}
     <div class="btns"><button class="btn" id="resExp">⇩ Esporta risultati .json</button><button class="btn red" id="resHome">Torna alla Home</button></div>`;
   $("#resHome").onclick=()=>go("home");
@@ -1709,7 +1848,7 @@ function renderLive(){
 
   const spent=aSpent(me), left=A.budget-spent, mx=aMax(me);
   const mySlots=Object.fromEntries(aSales(me).map(([k,x])=>[x.slot,{...x,id:x.id||k}]));
-  const stats=spect?`<div class="lot idle" style="padding:10px;margin-bottom:12px">👀 Stai guardando l'asta come spettatore</div>`:`<div class="stats"><div class="stat"><b>${fmt(left)}</b><span>Rimasti</span></div><div class="stat ${aMalusTot(me)?"warn":""}"><b>${fmt(spent)}</b><span>Spesi${aMalusTot(me)?` · malus ${fmt(aMalusTot(me))}`:""}</span></div><div class="stat"><b>${fmt(Math.max(0,mx))}</b><span>Offerta max</span></div></div>
+  const stats=spect?`<div class="lot idle" style="padding:10px;margin-bottom:12px">👀 Stai guardando l'asta come spettatore</div>`:`<div class="stats"><div class="stat"><b>${fmt(left)}</b><span>Rimasti</span></div><div class="stat ${aMalusTot(me)?"warn":""}"><b>${fmt(spent)}</b><span>Spesi${aMalusTot(me)?` · di cui malus ${fmt(aMalusTot(me))}`:""}</span></div><div class="stat"><b>${fmt(Math.max(0,mx))}</b><span>Offerta max</span></div></div>
     <div class="minislots">${SLOTS.map(x=>{const m=mySlots[x.k];const o=m&&aItem(m.id);return `<div class="ms ${o?"full":""}"><small>${x.label}</small>${o?`<b>${esc(o.nome.split(" ").slice(-1)[0])}</b>${fmt(m.prezzo)} cr`:"—"}</div>`;}).join("")}</div>`;
 
   // asta in corso
@@ -1719,15 +1858,19 @@ function renderLive(){
     const it=aItem(L.id)||{nome:"?"}, isP=aIsP(L.id), plan=myPlan(it), role=L.role||(isP?"A":"sp");
     const lead=L.leader?(L.leader===me?`<strong class="me">Tu</strong>`:`<strong>${esc(pName(L.leader))}</strong>`):`<strong>Nessuna offerta</strong>`;
     const noSlot=!aRoleFree(me,role).length||aHas(me,L.id), mine=L.leader===me;
-    const can=n=>!mine&&!noSlot&&L.bid+n<=mx;
+    const myCost=a=>a+aMalus(me,role,it,a);            // quanto spenderei davvero (offerta + malus)
+    const can=n=>!mine&&!noSlot&&myCost(L.bid+n)<=mx;
     lot=`<div class="lot">
       <div class="who">${av(it,64)}<div><b>${esc(it.nome)}</b><span><b class="rolebadge">${ROLES[role].label}</b>${isP&&it.scuderia?" · "+esc(it.scuderia):""} · chiamato da ${esc(pName(L.by))}</span></div></div>
       <div class="price"><b>${fmt(L.bid)}</b><span>Miglior offerta${lead}</span></div>
       ${A.timer?`<div class="cd"><i id="lvBar"></i></div><div class="cdt" id="lvCd"></div>`:""}
-      ${(()=>{ if(spect||!A.players[me]) return ""; const r=aRef(me,role,it); if(r==null) return "";
+      ${(()=>{ if(spect||!A.players[me]) return ""; const r=aRef(me,role,it);
+        const lo=S.piloti.concat(S.scuderie).find(x=>norm(x.nome)===norm(it.nome));
+        if(lo&&isJ(ROLE_CAT[role],lo.id)) return `<div class="limits"><div class="lim ok"><span>🃏 Jolly (${ROLES[role].label})</span><b>nessun limite · nessun malus</b></div></div>`;
+        if(r==null) return "";
         const nb=L.leader===me?L.bid:L.bid+1, ml=Math.max(0,nb-r);
-        return `<div class="limits"><div class="lim ${nb>r?"bad":"ok"}"><span>Tuo valore (${ROLES[role].label})</span><b>${fmt(r)} Cr.</b></div>${ml>0?`<div class="lim bad"><span>${L.leader===me?"Se lo vinci a "+fmt(nb):"Se offri "+fmt(nb)}: malus</span><b>${fmt(ml)} punt${ml===1?"o":"i"}</b></div>`:""}</div>`; })()}
-      ${spect?"":noSlot?`<p class="hint" style="margin:10px 0 0">${aHas(me,L.id)?"Ce l'hai già nella tua squadra.":"Hai già preso il tuo "+ROLES[role].label+"."}</p>`:mine?`<p class="hint" style="margin:10px 0 0;color:var(--green)">Sei tu in testa!</p>`:""}
+        return `<div class="limits"><div class="lim ${nb>r?"bad":"ok"}"><span>Tuo limite (${ROLES[role].label})</span><b>${fmt(r)} Cr.</b></div>${ml>0?`<div class="lim bad"><span>${L.leader===me?"Se lo vinci a "+fmt(nb):"Se offri "+fmt(nb)}: spendi ${fmt(nb+ml)} Cr.</span><b>malus ${fmt(ml)} Cr.</b></div>`:""}</div>`; })()}
+      ${spect?"":noSlot?`<p class="hint" style="margin:10px 0 0">${aHas(me,L.id)?"Ce l'hai già nella tua squadra.":"Hai già preso il tuo "+ROLES[role].label+"."}</p>`:mine?`<p class="hint" style="margin:10px 0 0;color:var(--green)">Sei tu in testa!</p><div class="limits"><div class="lim left"><span>Se te lo aggiudichi spendi ${fmt(myCost(L.bid))} Cr. e ti restano</span><b>${fmt(A.budget-aSpent(me)-myCost(L.bid))} Cr.</b></div></div>`:""}
       ${spect?"":`<div class="bids">${[1,5,10].map(n=>`<button class="btn red" data-bid="${L.bid+n}" ${can(n)?"":"disabled"}>+${n}<br><small>${L.bid+n}</small></button>`).join("")}</div>
       <div class="offer"><input class="inp" type="number" inputmode="numeric" id="lvOffer" placeholder="Altra cifra" min="${L.bid+1}" max="${mx}"><button class="btn red" data-l="offer" ${mine||noSlot?"disabled":""}>Offri</button></div>`}
       ${isHost?`<div class="btns"><button class="btn green" data-l="assign">🔨 ${L.leader?"Aggiudica a "+esc(L.leader===me?"te":pName(L.leader)):"Chiudi senza offerte"}</button><button class="btn" data-l="cancel">Annulla</button></div>`:""}
@@ -1749,8 +1892,8 @@ function renderLive(){
   const playersHtml=A.order.map(pid=>{
       const p=A.players[pid]; if(!p) return "";
       const sl=Object.fromEntries(aSales(pid).map(([k,x])=>[x.slot,{...x,id:x.id||k}]));
-      return `<div class="pcard ${pid===me?"me":""}"><h4><span><span class="dot ${p.on?"on":"off"}"></span>${esc(p.name)}${pid===A.host?" 🔨":""}${pid===me?" (tu)":""}</span><small>${fmt(A.budget-aSpent(pid))} rimasti${aMalusTot(pid)?` · <span class="malus">malus ${fmt(aMalusTot(pid))}</span>`:""}</small></h4>
-        <div class="pslots">${SLOTS.map(x=>{const m=sl[x.k];const o=m&&aItem(m.id);return `<div><i>${x.label}</i>${o?av(o,24)+`<b>${esc(o.nome)}</b>${m.malus?`<span class="malus">−${fmt(m.malus)} pt</span> `:""}${fmt(m.prezzo)}`:`<b style="color:var(--mut)">—</b>`}</div>`;}).join("")}</div></div>`;
+      return `<div class="pcard ${pid===me?"me":""}"><h4><span><span class="dot ${p.on?"on":"off"}"></span>${esc(p.name)}${pid===A.host?" 🔨":""}${pid===me?" (tu)":""}</span><small>${fmt(A.budget-aSpent(pid))} rimasti</small></h4><div class="ptot"><span>Speso <b>${fmt(aSpent(pid))} Cr.</b></span><span class="${aMalusTot(pid)?"malus":""}">Malus totale <b>${fmt(aMalusTot(pid))} Cr.</b></span></div><small style="display:none"></small></h4>
+        <div class="pslots">${SLOTS.map(x=>{const m=sl[x.k];const o=m&&aItem(m.id);return `<div><i>${x.label}</i>${o?av(o,24)+`<b>${esc(o.nome)}</b>${saleInfo(m)}`:`<b style="color:var(--mut)">—</b>`}</div>`;}).join("")}</div></div>`;
     }).join("")||`<div class="empty-msg">Nessun giocatore ancora collegato</div>`;
   const spx=Object.entries(aSpecs());
   const specsHtml=spx.length?`<h2>Spettatori</h2><div class="card">${spx.map(([pid,x])=>`<div style="padding:4px 0"><span class="dot ${x.on?"on":"off"}"></span>👀 ${esc(x.name)}${pid===A.host?" 🔨":""}${pid===me?" (tu)":""}</div>`).join("")}</div>`:"";
@@ -1758,14 +1901,15 @@ function renderLive(){
   const cell=(x,r)=>{
     const v=aSoldIn(x.id,r);
     if(L&&L.id===x.id&&(L.role||(aIsP(x.id)?"A":"sp"))===r) return `<td class="onlot">All'asta · ${fmt(L.bid)}</td>`;
-    if(!v) return `<td class="free">—</td>`;
+    if(!v){ const lm=spect||!A.players[me]?null:myLimit(r,x);
+      return `<td class="free">${lm==null?`<span class="freepill">Libero</span>`:lm==="J"?`<span class="mylim j">🃏 Jolly</span>`:`<span class="mylim"><small>limite</small> ${fmt(lm)}</span>`}</td>`; }
     return `<td class="${v.pid===me?"mine":""}"><b>${v.pid===me?"Tu":esc(pName(v.pid))}</b> <span class="pr">${fmt(v.prezzo)} Cr.</span>${v.malus?` <span class="malus">−${fmt(v.malus)}</span>`:""}</td>`;
   };
   const trow=x=>{ const isP=aIsP(x.id), r1=isP?"A":"sp", r2=isP?"p3":"sc";
     const mine=[r1,r2].some(r=>{const v=aSoldIn(x.id,r);return v&&v.pid===me;});
     return `<tr data-item="${x.id}" class="${mine?"mine":""}"><td class="nm">${av(x,28)}<span><b>${esc(x.nome)}</b>${x.scuderia?`<small>${esc(x.scuderia)}</small>`:""}</span></td>${cell(x,r1)}${cell(x,r2)}</tr>`; };
   const tableHtml=`<div class="atabw"><table class="atab">
-    <thead><tr><th>Pilota</th><th>1° / 2° Pilota</th><th>3° Pilota</th></tr></thead>
+    <thead><tr><th>Pilota</th><th>1° / 2°</th><th>3° Pilota</th></tr></thead>
     <tbody>${aGrid().piloti.map(trow).join("")}</tbody>
     <thead><tr><th>Scuderia</th><th>Principale</th><th>Cliente</th></tr></thead>
     <tbody>${aGrid().scuderie.map(trow).join("")}</tbody></table></div>`;
